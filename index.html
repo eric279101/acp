@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Couture & Passion (ACP) — Présentation</title>
+  <meta name="description" content="Association Couture & Passion (ACP) à Saint-Jean-de-Braye : ateliers et cours de couture, partage, transmission, convivialité." />
+
+  <style>
+    :root{
+      --bg1:#fff7fb;
+      --bg2:#f5fbff;
+      --ink:#1d2433;
+      --muted:#5a6476;
+      --card:#ffffffcc;
+      --shadow: 0 18px 60px rgba(20, 30, 55, .14);
+      --shadow2: 0 10px 30px rgba(20, 30, 55, .10);
+      --accent:#ff4da6;
+      --accent2:#5a7dff;
+      --accent3:#27c3a2;
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(255,77,166,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 15%, rgba(90,125,255,.20), transparent 60%),
+        radial-gradient(700px 500px at 60% 95%, rgba(39,195,162,.16), transparent 60%),
+        linear-gradient(120deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.12;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(29,36,51,.18) 1px, transparent 0);
+      background-size: 22px 22px;
+      mix-blend-mode:multiply;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 42px 18px 26px;
+    }
+
+    .hero{
+      position:relative;
+      padding: 28px 26px;
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(135deg, rgba(255,255,255,.80), rgba(255,255,255,.55));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(360px 220px at 12% 18%, rgba(255,77,166,.22), transparent 60%),
+        radial-gradient(360px 220px at 85% 25%, rgba(90,125,255,.20), transparent 60%),
+        radial-gradient(360px 220px at 55% 95%, rgba(39,195,162,.18), transparent 60%);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .top{
+      position:relative;
+      z-index:1;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: var(--shadow2);
+      font-weight: 800;
+      letter-spacing:.2px;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0) 55%),
+                  linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(255,77,166,.10);
+    }
+
+    h1{
+      margin: 10px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .subtitle{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size: clamp(14px, 1.6vw, 17px);
+      line-height:1.6;
+      max-width: 70ch;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .chip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: rgba(255,255,255,.72);
+      color: rgba(29,36,51,.85);
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(20,30,55,.06);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 12px 26px rgba(20,30,55,.10);
+      font-weight: 800;
+      white-space:nowrap;
+    }
+    .pill a{
+      color: var(--ink);
+      text-decoration:none;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      transition: transform .15s ease;
+    }
+
+    .grid{
+      margin-top: 18px;
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .card{
+      grid-column: span 6;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing:-.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .icon{
+      width:34px;height:34px;border-radius: 12px;
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 20px rgba(255,77,166,.18);
+    }
+
+    .card p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.65;
+      font-size: 14.8px;
+    }
+
+    .list{
+      margin: 10px 0 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+
+    .li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.85);
+    }
+
+    .tick{
+      flex:0 0 auto;
+      width:22px;height:22px;border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent3), #7ae6d0);
+      box-shadow: 0 10px 18px rgba(39,195,162,.18);
+      position:relative;
+      margin-top:2px;
+    }
+    .tick:after{
+      content:"";
+      position:absolute;
+      left:7px;top:5px;
+      width:6px;height:10px;
+      border-right:3px solid #fff;
+      border-bottom:3px solid #fff;
+      transform: rotate(35deg);
+    }
+
+    .li span{
+      color: rgba(29,36,51,.88);
+      line-height:1.45;
+      font-weight: 650;
+      font-size: 14.4px;
+    }
+
+    .locations{
+      margin-top: 10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .loc{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.88);
+      box-shadow: 0 10px 24px rgba(20,30,55,.06);
+      font-weight: 750;
+      color: rgba(29,36,51,.90);
+      font-size: 13.5px;
+    }
+
+    .cta{
+      grid-column: span 12;
+      padding: 18px 18px 16px;
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(135deg, rgba(255,77,166,.16), rgba(90,125,255,.14));
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: var(--shadow2);
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta strong{
+      font-size: 15.2px;
+      letter-spacing:-.1px;
+    }
+    .cta .small{
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height:1.5;
+      max-width: 78ch;
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 12px 6px 0;
+      color: rgba(90,100,118,.9);
+      text-align:center;
+      font-size: 12.5px;
+      line-height:1.55;
+    }
+
+    .fine{
+      max-width: 86ch;
+      margin: 0 auto;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 0 10px 22px rgba(20,30,55,.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .fine small{ display:block; }
+
+    @media (max-width: 820px){
+      .card{ grid-column: span 12; }
+      .cta{ align-items:flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .pill:hover{ transform:none; transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="hero" aria-label="Présentation ACP">
+      <div class="top">
+        <div>
+          <div class="badge"><span class="dot"></span> Couture & Passion (ACP)</div>
+          <h1>Ateliers & cours de couture<br/>à Saint-Jean-de-Braye</h1>
+
+          <p class="subtitle">
+            <strong>Couture & Passion (ACP)</strong> est une association locale créée pour
+            <strong>réunir les passionnés de couture</strong> — débutants comme confirmés — dans un esprit de
+            partage, de transmission et de convivialité.
+            L’association organise des <strong>ateliers / cours de couture</strong> pour apprendre, progresser
+            et réaliser ses projets, chacun à son rythme, dans une ambiance bienveillante.
+          </p>
+
+          <div class="chips" aria-label="Mots-clés">
+            <div class="chip">🧵 Ateliers & cours</div>
+            <div class="chip">🪡 Projets accompagnés</div>
+            <div class="chip">🤝 Entraide</div>
+            <div class="chip">📍 Saint-Jean-de-Braye</div>
+          </div>
+        </div>
+
+        <div class="pill" title="Email de l'association">
+          ✉️ <a href="mailto:ateliercoutureetpassion@gmail.com">ateliercoutureetpassion@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h2><span class="icon">🎯</span> Nos objectifs</h2>
+          <ul class="list">
+            <li class="li"><span class="tick"></span><span>Créer un lieu de rencontre et d’échange autour de la couture</span></li>
+            <li class="li"><span class="tick"></span><span>Transmettre des savoir-faire techniques (bases, perfectionnement, astuces)</span></li>
+            <li class="li"><span class="tick"></span><span>Encourager créativité, autonomie et confiance dans la pratique</span></li>
+            <li class="li"><span class="tick"></span><span>Rompre l’isolement avec une activité manuelle, sociale et valorisante</span></li>
+            <li class="li"><span class="tick"></span><span>Valoriser le fait-main, le réemploi et une couture plus responsable</span></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2><span class="icon">🪡</span> Ateliers / cours de couture</h2>
+          <p>
+            ACP organise des <strong>ateliers et cours de couture</strong> <strong>plusieurs fois par semaine</strong>,
+            animés par <strong>Lydie</strong>, pour <strong>débutant(e)s</strong> et <strong>perfectionnement</strong>.
+            L’objectif : apprendre les bases, progresser avec des techniques utiles, et avancer sur des projets personnels
+            dans une ambiance conviviale.
+          </p>
+
+          <div class="locations" aria-label="Lieux des ateliers">
+            <div class="loc">📌 Salle Renée Cassin — Saint-Jean-de-Braye</div>
+            <div class="loc">📌 Salle Belle Allée — Saint-Jean-de-Braye</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2><span class="icon">🤍</span> L’esprit ACP</h2>
+          <p>
+            Ici, pas de pression : on vient pour <strong>apprendre</strong>, <strong>partager</strong> et
+            <strong>se faire plaisir</strong>. Les ateliers favorisent l’entraide et l’autonomie, quel que soit le niveau.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2><span class="icon">📍</span> Ancrage local</h2>
+          <p>
+            ACP s’inscrit dans la vie locale de <strong>Saint-Jean-de-Braye</strong> et de l’agglomération orléanaise,
+            avec l’envie de créer du lien entre habitants et de faire vivre une activité créative, utile et chaleureuse.
+          </p>
+        </article>
+
+        <section class="cta" aria-label="Contact association">
+          <div>
+            <strong>Une question ? Une envie de rejoindre l’association ?</strong>
+            <div class="small">
+              Contactez l’association par email — nous vous répondrons avec plaisir (infos, adhésion, créneaux, matériel, etc.).
+            </div>
+          </div>
+
+          <div class="pill" title="Email ACP">
+            ✉️ <a href="mailto:ateliercoutureetpassion@gmail.com">ateliercoutureetpassion@gmail.com</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fine">
+        <small>
+          Animation des ateliers / cours de couture par <strong>Lydie</strong> (débutant(e)s ou perfectionnement).
+          Pour la contacter : <strong>06 05 34 31 30</strong>.
+        </small>
+        <small style="margin-top:6px;">
+          Email de l’association ACP :
+          <strong><a href="mailto:ateliercoutureetpassion@gmail.com" style="color:inherit; text-decoration:underline;">ateliercoutureetpassion@gmail.com</a></strong>
+        </small>
+      </div>
+      <div style="margin-top:10px; opacity:.85;">
+        <small>© ACP — Couture & Passion</small>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
